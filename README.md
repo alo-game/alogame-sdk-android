@@ -56,7 +56,7 @@ dependencyResolutionManagement {
 
 ```kotlin title="app/build.gradle.kts"
 dependencies {
-    implementation("com.github.alo-game:alogame-sdk-android:1.6.1")
+    implementation("com.github.alo-game:alogame-sdk-android:1.6.2")
 
     // Required for Google login — AGP implementation scope is not transitive,
     // so these must be declared explicitly even though they're in the SDK's POM.
@@ -70,7 +70,7 @@ dependencies {
 
 ```groovy title="app/build.gradle"
 dependencies {
-    implementation 'com.github.alo-game:alogame-sdk-android:1.6.1'
+    implementation 'com.github.alo-game:alogame-sdk-android:1.6.2'
 
     // Required for Google login
     implementation 'androidx.credentials:credentials:1.3.0'
@@ -261,6 +261,15 @@ AlogameSdk.init(this, YOUR_GAME_ID);        // production (default)
 :::warning
 `debugEnv = true` also enables verbose HTTP request/response logging. Never ship a release build with it on.
 :::
+
+### Light or dark screens
+
+The SDK screens (login, register, OTP, profile, dashboard, popups, floating button and banners) come in a **dark** and a **light** look. Your operator chooses one per game and per platform in the Console, by setting `core.ui_theme` in the game's SDK config to `"light"` or `"dark"`. There is nothing to do in the game: no code, no resource and no config file.
+
+- Dark is the default. A game whose operator has not set it, or has set anything other than `"light"`, looks as it always has.
+- The SDK reads the choice from the server config. On a first launch, before the config arrives, the screens start dark; an open login or profile screen then restyles itself once. Later launches open straight on the last value (the SDK keeps it on the device, and logging out does not clear it). A new value from the server replaces the saved one.
+- Requires Android SDK **1.5.6** or later.
+- In the light look the screens sit on a translucent dark backdrop, so the game shows through behind the white card, and the Google, Facebook and Apple buttons use their own brand-colour icons. The dark look is unchanged. This look is in Android SDK **1.6.0** and later.
 
 ## 7. Quick Smoke Test
 
